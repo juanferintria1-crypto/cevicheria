@@ -1,0 +1,13 @@
+{
+  "name": "cevicheria-web",
+  "version": "1.0.0",
+  "description": "Sistema de gestión de la Cevichería El Buen Sabor (clientes, pedidos y facturación)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "mongoose": "^8.0.0"
+  }
+}

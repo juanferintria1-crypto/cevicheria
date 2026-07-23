@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cevichería El Buen Sabor</title>
+<link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+<div class="app">
+  <div class="hero">
+    <h1>🐟 Cevichería El Buen Sabor 🦐</h1>
+    <p>Fresco del mar a tu mesa</p>
+  </div>
+
+  <nav>
+    <button data-tab="registrar" onclick="mostrar('registrar', this)" class="active-tab">Registrar</button>
+    <button data-tab="ordenar" onclick="mostrar('ordenar', this)">Ordenar</button>
+    <button data-tab="facturar" onclick="mostrar('facturar', this)">Facturar</button>
+    <button data-tab="clientes" onclick="mostrar('clientes', this)">Clientes</button>
+    <button data-tab="eliminar" onclick="mostrar('eliminar', this)">Eliminar</button>
+  </nav>
+
+  <main>
+    <!-- REGISTRAR -->
+    <section id="registrar" class="active">
+      <h2>Registrar cliente</h2>
+      <label>Nombre</label>
+      <input id="r-nombre" placeholder="Solo letras">
+      <label>Cédula</label>
+      <input id="r-cedula" placeholder="Solo números">
+      <label>Dirección</label>
+      <input id="r-direccion">
+      <button class="action" onclick="registrarCliente()">Registrar</button>
+      <div id="r-msg"></div>
+    </section>
+
+    <!-- ORDENAR -->
+    <section id="ordenar">
+      <h2>Realizar orden</h2>
+      <label>Cédula del cliente</label>
+      <input id="o-cedula">
+
+      <label>Producto</label>
+      <div class="menu-platos" id="menu-platos"></div>
+      <input type="hidden" id="o-producto" value="Ceviche concha">
+      <input type="hidden" id="o-precio" value="7">
+
+      <label>Tamaño</label>
+      <select id="o-tamano">
+        <option value="Pequeño" data-ajuste="-1">Pequeño (-$1)</option>
+        <option value="Normal" data-ajuste="0" selected>Normal</option>
+        <option value="Grande" data-ajuste="2">Grande (+$2)</option>
+      </select>
+      <label>Cantidad</label>
+      <input id="o-cantidad" type="number" min="1" value="1">
+      <button class="action" onclick="agregarPedido()">Agregar al pedido</button>
+      <div id="o-msg"></div>
+    </section>
+
+    <!-- FACTURAR -->
+    <section id="facturar">
+      <h2>Facturar</h2>
+      <label>Cédula del cliente</label>
+      <input id="f-cedula">
+      <button class="action" onclick="facturar()">Ver factura</button>
+      <div id="f-msg"></div>
+      <table id="f-tabla" style="display:none">
+        <thead><tr><th>Producto</th><th>Tamaño</th><th>Cant.</th><th>Subtotal</th></tr></thead>
+        <tbody id="f-body"></tbody>
+      </table>
+      <div class="total" id="f-total"></div>
+    </section>
+
+    <!-- CLIENTES / DASHBOARD -->
+    <section id="clientes">
+      <h2>Clientes y ganancias</h2>
+      <div class="stats" id="c-stats"></div>
+      <div id="c-lista"></div>
+    </section>
+
+    <!-- ELIMINAR -->
+    <section id="eliminar">
+      <h2>Eliminar cliente</h2>
+      <label>Cédula del cliente</label>
+      <input id="e-cedula">
+      <button class="action" onclick="eliminarCliente()">Eliminar</button>
+      <div id="e-msg"></div>
+
+      <hr style="margin:24px 0; border:none; border-top:1px solid #eee">
+
+      <h2>Eliminar todos</h2>
+      <p style="color:#8f1d1d; font-size:14px">Borra todos los clientes y sus pedidos. No se puede deshacer.</p>
+      <button class="action" style="background:#8f1d1d" onclick="eliminarTodos()">Eliminar todos los clientes</button>
+      <div id="e-msg-todos"></div>
+    </section>
+  </main>
+</div>
+<!-- Orden importa: menu y ui primero (definen funciones que usan los demás) -->
+<script src="/js/menu.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/clientes.js"></script>
+<script src="/js/pedidos.js"></script>
+<script src="/js/facturacion.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>
